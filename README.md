@@ -45,33 +45,39 @@ Aspectos Técnicos Destacados
 * Gobierno y Calidad de Datos (Data Quality Gates): Estandarización posicional estricta de nomenclaturas, reglas automatizadas para habilitar rutas de Compras (artículos importados) y Ventas (productos con acabado final), y documentación completa de linaje.
 ________________
 
+## Estructura del Repositorio
 
-Estructura del Repositorio
-migracion-erp-odoo-medallion/
-├── README.md                                  # Documentación principal y arquitectura
-├── .gitignore                                 # Exclusión de credenciales y archivos temporales
-├── 01_bronze_datos_crudos/                    # Muestras anonimizadas del sistema legado (Raw)
+```text
+migracion-erp-odoo-medallion/
+├── README.md
+├── .gitignore
+├── 01_bronze_datos_crudos/
 │   ├── Productos crudos.csv
 │   ├── variantes crudos.csv
 │   ├── LDM crudos.csv
 │   └── Cantidades crudos.csv
-├── 02_silver_limpieza_sql/                    # Scripts SQL de transformación y reglas de negocio
+├── 02_silver_limpieza_sql/
 │   ├── 01_limpieza_catalogo.sql
 │   └── 02_reglas_listas_materiales.sql
-├── 03_gold_carga_odoo/                        # Datasets curados listos para ingesta en Odoo
+├── 03_gold_carga_odoo/
 │   ├── DATA EXPORTADA.csv
 │   └── LDM EXPORTADO.csv
-├── 04_gobierno_y_documentacion/               # Artefactos de Gobierno de Datos
-│   ├── DATA_DICTIONARY.md                     # Diccionario de datos y mapa de linaje
-│   └── DATA_QUALITY_RULES.md                  # Políticas de estandarización y calidad
-└── imagenes/                                  # Evidencia visual del entorno desplegado
+├── 04_gobierno_y_documentacion/
+│   ├── DATA_DICTIONARY.md
+│   └── DATA_QUALITY_RULES.md
+└── imagenes/
     └── odoo_inventory_kanban.png
-
-________________
-Evidencia del Entorno Desplegado en Odoo
-Catálogo maestro estandarizado e importado en el módulo de Inventario de Odoo, con variantes, categorías jerárquicas y trazabilidad de referencias internas (CP0000...):
+```
 
-(Para revisar el detalle técnico campo por campo y las reglas de validación aplicadas, consulta DATA_DICTIONARY.md y DATA_QUALITY_RULES.md).
+---
+
+## Evidencia del Entorno Desplegado en Odoo
+
+Catálogo maestro estandarizado e importado en el módulo de Inventario de Odoo, con variantes, categorías jerárquicas y trazabilidad de referencias internas (`CP0000...`):
+
+![Catálogo cargado en Odoo](imagenes/odoo_inventory_kanban.png)
+
+*(Para revisar el detalle técnico campo por campo y las reglas de validación aplicadas, consulta [DATA_DICTIONARY.md](04_gobierno_y_documentacion/DATA_DICTIONARY.md) y [DATA_QUALITY_RULES.md](04_gobierno_y_documentacion/DATA_QUALITY_RULES.md)).*
 ________________
 
 
