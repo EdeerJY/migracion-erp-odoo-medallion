@@ -1,0 +1,10 @@
+Credenciales y variables de entorno
+.env .env.* config.js credentials.json *.key *.pem
+Respaldos pesados de bases de datos
+*.dump *.bak *.sql.gz *.sqlite3 *.db
+Archivos temporales de Office / Excel
+~.xls ~$.docx
+Archivos del sistema operativo y editores
+.DS_Store Thumbs.db desktop.ini .vscode/ .idea/
+Entornos virtuales de Python y cachés
+pycache/ *.py[cod] venv/ .venv/
